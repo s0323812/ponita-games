@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9作 ― BOOTH販売ゲーム試作</title>
+<style>
+  :root{--ink:#1a1a2e;--washi:#f3ead8;--shu:#c73e2e;--paper:#fbf6ea}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--washi);color:var(--ink);
+    font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;
+    background-image:radial-gradient(circle at 85% 8%,rgba(199,62,46,.10) 0 90px,transparent 91px)}
+  header{text-align:center;padding:48px 20px 8px}
+  h1{font-size:clamp(28px,5vw,44px);margin:0;letter-spacing:.08em}
+  header p{color:#55503f;margin:12px 0 0}
+  .seal{display:inline-block;border:3px solid var(--shu);color:var(--shu);border-radius:50%;
+    width:64px;height:64px;line-height:58px;font-size:30px;transform:rotate(-8deg);margin-bottom:14px;background:var(--paper)}
+  main{max-width:880px;margin:0 auto;padding:28px 18px 60px;display:grid;gap:20px}
+  .card{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;padding:24px 26px;
+    box-shadow:5px 5px 0 rgba(26,26,46,.18)}
+  .num{color:var(--shu);font-weight:bold;letter-spacing:.2em;font-size:13px}
+  h2{margin:6px 0 8px;font-size:clamp(22px,3.6vw,30px)}
+  .hook{margin:0 0 10px;font-size:17px}
+  .how{margin:0 0 18px;color:#55503f;font-size:14.5px;line-height:1.7}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  a.btn{display:inline-block;padding:12px 26px;border-radius:4px;text-decoration:none;font-weight:bold;font-size:16px}
+  a.play{background:var(--shu);color:#fff;border:1.5px solid var(--shu)}
+  a.play:hover{background:#a93224}
+  a.dl{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  a.dl:hover{background:var(--ink);color:var(--paper)}
+  .kv{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;border:1.5px solid var(--ink);margin:0 0 16px;display:block}
+  .genre{display:inline-block;background:var(--shu);color:#fff;border-radius:3px;padding:2px 12px;font-size:13px;font-weight:bold;margin-left:12px;letter-spacing:.1em}
+  .price{display:inline-block;background:var(--ink);color:var(--paper);border-radius:3px;padding:2px 12px;font-size:14px;font-weight:bold;vertical-align:middle;margin-left:10px}
+  footer{text-align:center;color:#55503f;font-size:13px;padding:0 20px 44px;line-height:1.9}
+</style>
+</head>
+<body>
+<header>
+  <div class="seal">済</div>
+  <h1>9作そろいました</h1>
+  <p>AIと一緒に作ったBOOTH販売前提の短編ゲーム9作。ホラーからえっち、スポーツ、癒し、コメディまで。ブラウザですぐ遊べます。スマホのタッチ操作に対応しています（横画面推奨）。</p>
+</header>
+<main>
+  <section class="card">
+    <div class="num">壱<span class="genre">アクション</span></div>
+    <img class="kv" src="keyvisuals/ippatu.jpg" alt="一筆両断 キービジュアル">
+    <h2>一筆両断 ― 線を一本引いて、全員斬る<span class="price">500円</span></h2>
+    <p class="hook">時間が止まる。墨の線を一本引く。次の瞬間、全員が斬れている。全30部屋、ぜんぶ一筆で斬れるか。</p>
+    <p class="how">操作: マウス／タッチでドラッグして線を引く。離すと斬撃。全30部屋、墨の節約評価つき。盾は右から、爆発は巻き込む。</p>
+    <div class="btns"><a class="btn play" href="ippatu/index.html">▶ ブラウザで遊ぶ</a></div>
+  </section>
+  <section class="card">
+    <div class="num">弐<span class="genre">アクション</span></div>
+    <img class="kv" src="keyvisuals/hanko.jpg" alt="ハンコ、跳ねる。 キービジュアル">
+    <h2>ハンコ、跳ねる。<span class="price">無料</span></h2>
+    <p class="hook">主人公は巨大なハンコ。紙の真ん中に精密着地するほど高得点、ズレは採点される。</p>
+    <p class="how">操作: ←→／AD 移動、Space長押しジャンプ、↓踏みつけ、Rリトライ。スマホは画面ボタン（移動・跳ぶ・踏む）。全6ステージ、全部の紙に済印を押そう。</p>
+    <div class="btns"><a class="btn play" href="hanko/index.html">▶ ブラウザで遊ぶ</a></div>
+  </section>
+  <section class="card">
+    <div class="num">参<span class="genre">アクション</span></div>
+    <img class="kv" src="keyvisuals/teiji.jpg" alt="定時で帰れ、幽霊ども キービジュアル">
+    <h2>定時で帰れ、幽霊ども<span class="price">400円</span></h2>
+    <p class="hook">幽霊の持つ書類を見分け、「承認」と「却下」を正しく押し分けて成仏させる深夜オフィスアクション。</p>
+    <p class="how">操作: ←→ 移動、Spaceジャンプ、Shiftダッシュ、J／クリックで承認、K／右クリックで却下。スマホは画面ボタン（移動・跳ぶ・ダッシュ・承認・却下）。3フロア＋部長幽霊ボス、エンディングまで一周。</p>
+    <div class="btns"><a class="btn play" href="teiji/index.html">▶ ブラウザで遊ぶ</a></div>
+  </section>
+  <section class="card">
+    <div class="num">肆<span class="genre">ホラー</span></div>
+    <img class="kv" src="keyvisuals/kanshi.jpg" alt="異常は、3つまで キービジュアル">
+    <h2>異常は、3つまで ― 深夜の監視室<span class="price">600円</span></h2>
+    <p class="hook">異常には危険度がある。無害な異常は見逃し、即死級だけを報告せよ。報告は1勤務に3回まで。</p>
+    <p class="how">操作: 1〜6／ボタンでカメラ切替、「報告」ボタン（Rキー）→異常の場所をタップ／クリックで報告。スマホでも遊べます。全3勤務、エンディング2種。</p>
+    <div class="btns"><a class="btn play" href="kanshi/index.html">▶ ブラウザで遊ぶ</a></div>
+  </section>
+  <section class="card">
+    <div class="num">伍<span class="genre">サバイバル</span></div>
+    <img class="kv" src="keyvisuals/survival.jpg" alt="朱肉サバイバル キービジュアル">
+    <h2>朱肉サバイバル ― 5分だけ残業<span class="price">300円</span></h2>
+    <p class="hook">朱肉ゲージを溜めて衝撃波を放ち、幽霊の群れから5分生き残って定時退勤するローグライト。</p>
+    <p class="how">操作: WASD／矢印で移動のみ。スマホは画面左半分をドラッグして移動。攻撃は自動、朱肉パッドを踏んでゲージ回収、レベルアップで3択強化。</p>
+    <div class="btns"><a class="btn play" href="survival/index.html">▶ ブラウザで遊ぶ</a></div>
+  </section>
+
+  <section class="card">
+    <div class="num">陸<span class="genre">えっち</span></div>
+    <img class="kv" src="keyvisuals/senpai.jpg" alt="先輩、ハンコください。 キービジュアル">
+    <h2>先輩、ハンコください。<span class="price">500円案</span></h2>
+    <p class="hook">定時までに書類を片付けたら、先輩と飲みに行ける。ヒロイン3人、好感度で表情が変わる。</p>
+    <p class="how">操作: 先輩を選んで、書類を承認／却下で判定。J／←＝承認、K／→＝却下、クリック／タッチでも可。ノルマ達成で居酒屋エンディング。</p>
+    <div class="btns"><a class="btn play" href="senpai/index.html">▶ ブラウザで遊ぶ</a></div>
+  </section>
+  <section class="card">
+    <div class="num">柒<span class="genre">スポーツ</span></div>
+    <img class="kv" src="keyvisuals/grip.png" alt="グリップ限界 プレイ画面">
+    <h2>グリップ限界 ― 障害物レース</h2>
+    <p class="hook">モンキーバー、ロープ、一本橋。グリップが尽きる前に駆け抜けろ。全3コース。</p>
+    <p class="how">操作: ←→／AD移動、Spaceジャンプ、Xつかむ（リズムよく押すと加速）、Shiftダッシュ、F的当て。スマホは画面ボタン。</p>
+    <div class="btns"><a class="btn play" href="grip/index.html">▶ ブラウザで遊ぶ</a></div>
+  </section>
+  <section class="card">
+    <div class="num">捌<span class="genre">癒し</span></div>
+    <img class="kv" src="keyvisuals/mochi.png" alt="もち猫配達員 プレイ画面">
+    <h2>もち猫配達員 ― 夕方の町</h2>
+    <p class="hook">夕焼けの町を、猫が配達して回る。にゃーんで隠れおやつが見つかる。全5配達。</p>
+    <p class="how">操作: ←→移動、Spaceジャンプ、Shiftダッシュ、にゃーん・話すボタン。スマホは画面ボタン。失敗なしのほのぼの設計。</p>
+    <div class="btns"><a class="btn play" href="mochi/index.html">▶ ブラウザで遊ぶ</a></div>
+  </section>
+  <section class="card">
+    <div class="num">玖<span class="genre">コメディ</span></div>
+    <img class="kv" src="keyvisuals/densha.png" alt="満員電車、あと一人。 プレイ画面">
+    <h2>満員電車、あと一人。<span class="price">400円案</span></h2>
+    <p class="hook">ドアが閉まるまでに、乗客をもう一人押し込め。全10駅、最後はお相撲さん。</p>
+    <p class="how">操作: 乗客をドラッグ／フリックで車内へ押し込む。全員乗ったら「ドアを閉める」ボタン／Space。タッチ・マウス両対応。</p>
+    <div class="btns"><a class="btn play" href="densha/index.html">▶ ブラウザで遊ぶ</a></div>
+  </section>
+</main>
+<footer>
+  Web版は初回ロードに少し時間がかかります（約10MB）。音は最初のクリック／タップで鳴り始めます。<br>
+  Windows版は未署名のためSmartScreen警告が出る場合があります（「詳細情報」→「実行」）。<br>
+  フォント: Noto Sans/Serif CJK JP（SIL Open Font License 1.1）
+</footer>
+</body>
+</html>
