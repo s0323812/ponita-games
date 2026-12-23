@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SlideHook — TikTok slideshows in 60 seconds</title><meta name="description" content="Turn one product into a 7-slide TikTok slideshow in about a minute. English & Japanese, no filming."><meta property="og:title" content="SlideHook"><meta property="og:description" content="TikTok slideshows in 60 seconds. Free to try.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:#0b0b10;color:#f5f5f7}
+header{padding:18px 5vw;display:flex;justify-content:space-between;align-items:center}.logo{font-weight:900;font-size:24px}.logo span{color:#ffcf3f}
+.hero{padding:34px 5vw 10px;max-width:1100px}h1{font-size:clamp(34px,6vw,64px);line-height:1.02;margin:0 0 14px}.sub{color:#c9c9d4;font-size:18px;max-width:720px}
+main{display:grid;grid-template-columns:380px 1fr;gap:22px;padding:24px 5vw}@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:#17171f;border:1px solid #2a2a36;border-radius:18px;padding:20px}label{display:block;font-size:13px;color:#bdbdc9;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #343442;background:#101017;color:#fff;font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;padding:13px 18px;font-weight:800;background:#ffcf3f;color:#111;margin-top:16px;width:100%}
+button.ghost{background:#262632;color:#fff}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.slide{aspect-ratio:4/5;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.slide textarea{background:transparent;border:0;font-size:25px;font-weight:900;line-height:1.15;resize:none;padding:0;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.slide small{opacity:.85;font-weight:700}.dl{width:auto;padding:8px 12px;margin:0}
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;padding:10px 5vw 50px}.price{font-size:38px;font-weight:900}
+.note{color:#a8a8b8;font-size:13px}footer{padding:24px 5vw;color:#888}
+</style></head><body>
+<header><div class="logo">Slide<span>Hook</span></div><a href="#pricing" style="color:#fff">Pricing</a></header>
+<section class="hero"><h1>Turn one product into a TikTok slideshow.</h1>
+<p class="sub">No filming. No design skills. Enter what you sell, get a 7-slide hook, story and CTA — export ready-to-post PNGs in about a minute. English &amp; Japanese.</p></section>
+<main>
+<section class="card"><h2>Create</h2>
+<label>Language</label><select id="lang"><option value="en">English</option><option value="ja">日本語</option></select>
+<label>Product / app / service</label><input id="product" value="a posture app for desk workers">
+<label>Who is it for?</label><input id="audience" value="people who sit 8 hours a day">
+<label>Their pain</label><input id="pain" value="neck and shoulder pain by 3pm">
+<label>Main benefit</label><input id="benefit" value="2-minute resets that actually stick">
+<label>Angle</label><select id="angle"><option value="mistake">3 mistakes</option><option value="story">I tried it for 7 days</option><option value="checklist">Checklist</option></select>
+<label>Theme</label><select id="theme"><option value="dark">Dark / yellow</option><option value="cream">Cream / black</option><option value="pink">Pink / white</option><option value="blue">Blue / white</option></select>
+<label>Your photo (optional background)</label><input id="photo" type="file" accept="image/*">
+<button id="gen">Generate 7 slides</button>
+<button class="ghost" id="captionBtn">Copy caption + hashtags</button>
+<p class="note" id="status"></p></section>
+<section><div id="slides"></div></section>
+</main>
+<section id="pricing"><h2 style="padding:0 5vw">Pricing</h2><div class="pricing">
+<div class="card"><h3>Free</h3><div class="price">$0</div><p>3 slideshows / month<br>Watermark</p><button class="ghost" onclick="joinWaitlist('Free')">Start free</button></div>
+<div class="card"><h3>Creator</h3><div class="price">$9<span style="font-size:16px">/mo</span></div><p>100 slideshows / month<br>No watermark · all themes · JP + EN</p><button onclick="joinWaitlist('Creator $9/mo')">Join waitlist</button></div>
+<div class="card"><h3>Pro</h3><div class="price">$19<span style="font-size:16px">/mo</span></div><p>Unlimited slideshows<br>Brand kit · bulk angles · priority</p><button class="ghost" onclick="joinWaitlist('Pro $19/mo')">Join waitlist</button></div>
+</div><p class="note" style="padding:0 5vw">Checkout is not live yet — join the waitlist and we email you at launch. No charge, no account, unsubscribe anytime.</p>
+<div class="card" style="margin:0 5vw 40px"><label>Email for launch</label><input id="email" type="email" placeholder="you@example.com"><button id="waitBtn">Notify me at launch</button><p class="note" id="waitStatus"></p><p class="note">Form not loading? Email <a href="mailto:hero-muse-9014@muse.ai?subject=SlideHook%20waitlist" style="color:#ffcf3f">hero-muse-9014@muse.ai</a> with subject "SlideHook waitlist".</p></div></section>
+<footer>SlideHook — made for small sellers and app promoters. Paid plans launch after waitlist validation.</footer>
+<script>
+const $=id=>document.getElementById(id);let photoURL="";
+$("photo").onchange=e=>{const f=e.target.files[0];if(f){photoURL=URL.createObjectURL(f);generate()}};
+const themes={dark:["#111116","#ffffff","#ffcf3f"],cream:["#f6efe3","#171717","#e4572e"],pink:["#ff5c8a","#ffffff","#ffe45e"],blue:["#1450c8","#ffffff","#7ee0ff"]};
+function copy(lang,angle,p,a,pain,b){
+ if(lang==="ja"){
+  if(angle==="story")return[`7日間試したら、正直びっくりした`,`${a}へ`,`悩みはこれ：${pain}`,`そこで試したのが ${p}`,`変わったのはここ：${b}`,`完璧じゃなくていい。続く形が大事`,`保存して、今日1つだけ試してみて`];
+  if(angle==="checklist")return[`${a}のチェックリスト`,`当てはまったら要注意`,`□ ${pain}`,`□ 自分で何とかしようとして疲れる`,`□ 続く仕組みがない`,`${p}なら：${b}`,`保存して週末に見直して`];
+  return[`${a}がやりがちな3つのミス`,`3つ目、ほとんどの人がやってる`,`ミス1：${pain}を我慢する`,`ミス2：気合いで解決しようとする`,`ミス3：続かない方法を選ぶ`,`${p}は ${b} から始める`,`保存して、明日から1つ直そう`];
+ }
+ if(angle==="story")return[`I tried this for 7 days. I did not expect this.`,`For ${a}`,`The problem: ${pain}`,`So I tried ${p}`,`What changed: ${b}`,`Not perfect. Just finally consistent.`,`Save this and try one thing today`];
+ if(angle==="checklist")return[`A checklist for ${a}`,`If 2+ sound familiar, keep swiping`,`☐ ${pain}`,`☐ Trying to fix it with willpower`,`☐ No system that actually sticks`,`${p}: ${b}`,`Save this for the weekend`];
+ return[`3 mistakes ${a} keep making`,`#3 is the one almost everyone does`,`Mistake 1: ignoring ${pain}`,`Mistake 2: relying on motivation`,`Mistake 3: picking a fix that does not stick`,`${p} starts with ${b}`,`Save this. Fix one tomorrow.`];
+}
+function generate(){
+ const lines=copy($("lang").value,$("angle").value,$("product").value.trim(),$("audience").value.trim(),$("pain").value.trim(),$("benefit").value.trim());
+ const[bg,fg,ac]=themes[$("theme").value];$("slides").innerHTML="";
+ lines.forEach((t,i)=>{
+  const d=document.createElement("div");d.className="slide";d.style.background=photoURL?`linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url(${photoURL}) center/cover`:bg;d.style.color=fg;
+  d.innerHTML=`<small style="color:${ac}">${i+1} / 7 ${i<6?"· swipe →":""}</small><textarea rows="5">${t}</textarea><button class="dl">Download PNG</button>`;
+  d.querySelector(".dl").onclick=()=>download(d.querySelector("textarea").value,i+1,bg,fg,ac);
+  $("slides").appendChild(d);
+ });
+ $("status").textContent="Generated 7 editable slides. Click any text to edit before export.";
+}
+function wrap(ctx,text,x,y,maxW,lh){const words=text.split(/\s+/);let line="";for(const w of words){const test=line?line+" "+w:w;if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,y);y+=lh;line=w}else line=test}if(line)ctx.fillText(line,x,y);return y}
+function download(text,n,bg,fg,ac){
+ const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");
+ const finish=()=>{x.fillStyle=ac;x.font="700 44px sans-serif";x.fillText(n+" / 7",80,110);
+  x.fillStyle=fg;x.font="900 92px sans-serif";wrap(x,text,80,430,920,112);
+  x.font="700 40px sans-serif";x.fillText(n<7?"swipe →":"save this",80,1240);
+  const a=document.createElement("a");a.download="slidehook-"+n+".png";a.href=c.toDataURL("image/png");a.click();};
+ if(photoURL){const img=new Image();img.onload=()=>{x.drawImage(img,0,0,1080,1350);x.fillStyle="rgba(0,0,0,.45)";x.fillRect(0,0,1080,1350);finish()};img.src=photoURL}
+ else{x.fillStyle=bg;x.fillRect(0,0,1080,1350);finish()}
+}
+$("gen").onclick=generate;
+$("captionBtn").onclick=async()=>{const ja=$("lang").value==="ja";
+ const cap=ja?`${$("pain").value}、我慢してない？\n${$("product").value}で ${$("benefit").value}\n保存して試してみて\n#PR #便利アプリ #習慣化`:`Still dealing with ${$("pain").value}?\n${$("product").value} — ${$("benefit").value}\nSave this for later.\n#tiktokmademebuyit #productivity #smallbusiness`;
+ await navigator.clipboard.writeText(cap);$("status").textContent="Caption copied."};
+function joinWaitlist(plan){localStorage.setItem("slidehook-plan",plan);$("waitStatus").textContent="Selected: "+plan+". Add your email below.";document.getElementById("email").focus()}
+$("waitBtn").onclick=async()=>{const e=$("email").value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){$("waitStatus").textContent="Enter a valid email.";return}
+ $("waitBtn").disabled=true;$("waitStatus").textContent="Joining…";
+ try{const r=await fetch("https://formsubmit.co/ajax/hero-muse-9014@muse.ai",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({email:e,plan:localStorage.getItem("slidehook-plan")||"unspecified",source:"slidehook-waitlist",_subject:"SlideHook waitlist signup",_template:"table"})});
+  const j=await r.json().catch(()=>({}));
+  if(r.ok&&(j.success==="true"||j.success===true)){$("waitStatus").textContent="You're on the list. We'll email you at launch.";$("email").value=""}
+  else{$("waitStatus").textContent="Signup is activating — please try again in a minute."}}
+ catch(_){$("waitStatus").textContent="Network error. Please try again."}
+ $("waitBtn").disabled=false};
+generate();
+</script></body></html>
